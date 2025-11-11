@@ -22,9 +22,9 @@ class AuthorController(
     ): AuthorResponse = authorService.createAuthor(request = request)
 
     @PutMapping("/author/{authorId}")
-    fun createAuthor(
+    fun updateAuthor(
         @PathVariable authorId: Int,
-        @RequestBody request: AuthorRequest,
+        @Valid @RequestBody request: AuthorRequest,
     ): AuthorResponse = authorService.updateAuthor(authorId = authorId, request = request)
 
     data class AuthorRequest(
